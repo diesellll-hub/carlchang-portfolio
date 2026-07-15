@@ -1,8 +1,10 @@
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(__dirname, "..");
+const dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(dirname, "..");
 const port = Number(process.env.PORT || 3000);
 
 const types = {
