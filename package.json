@@ -1,7 +1,7 @@
 {
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack && rm -rf dist && cp -R out dist && mkdir -p dist/server dist/.openai && cp server/index.js dist/server/index.js && cp .openai/hosting.json dist/.openai/hosting.json",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint ."
   },
