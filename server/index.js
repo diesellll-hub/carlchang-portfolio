@@ -1,10 +1,13 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(dirname, "..");
+const cwd = process.cwd();
+const root = fs.existsSync(path.join(cwd, "index.html"))
+  ? cwd
+  : fs.existsSync(path.join(cwd, "dist", "index.html"))
+    ? path.join(cwd, "dist")
+    : path.resolve("dist");
 const port = Number(process.env.PORT || 3000);
 
 const types = {
